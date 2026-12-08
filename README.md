@@ -2,7 +2,7 @@
 
 משחק **ארץ עיר** בדפדפן: המשחק מגריל אות, ויש לך 90 שניות למלא 7 קטגוריות. התוצאות נשמרות בלוח מובילים משותף לכל השחקנים.
 
-🔗 **לשחק:** https://memory-game-60062.web.app
+🔗 **לשחק:** https://city-land-game.web.app
 
 📁 **קוד:** https://github.com/heshachar-byte/shachar-game
 
