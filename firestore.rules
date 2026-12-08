@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// כללי אבטחה למשחק ארץ עיר
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validNickname(n) {
+      return n is string && n.size() >= 2 && n.size() <= 15;
+    }
+
+    // פרופיל משתמש: רק המשתמש עצמו יכול לקרוא ולכתוב
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'createdAt'])
+        && validNickname(request.resource.data.nickname)
+        && request.resource.data.createdAt == request.time;
+      allow delete: if false;
+    }
+
+    // תוצאות: כל משתמש מחובר רואה את לוח המובילים,
+    // אבל אפשר רק להוסיף תוצאה בשם עצמך, בטווח הגיוני, ואי אפשר לשנות או למחוק
+    match /scores/{scoreId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'letter', 'correct', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'nickname', 'score', 'letter', 'correct', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && validNickname(request.resource.data.nickname)
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= 160
+        && request.resource.data.correct is int
+        && request.resource.data.correct >= 0 && request.resource.data.correct <= 7
+        && request.resource.data.letter is string && request.resource.data.letter.size() == 1
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // כל השאר חסום
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
