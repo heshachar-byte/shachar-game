@@ -9,12 +9,12 @@ import {
 // ההגדרות של פרויקט ה-Firebase (מ-Project settings ← Your apps).
 // הערכים האלה לא סודיים: האבטחה נעשית ב-firestore.rules.
 const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
+  apiKey: 'AIzaSyAxeotRjuhb0RZvYBA2YrrRcqlXhQogdEU',
   authDomain: 'memory-game-60062.firebaseapp.com',
   projectId: 'memory-game-60062',
   storageBucket: 'memory-game-60062.firebasestorage.app',
-  messagingSenderId: 'PASTE_SENDER_ID',
-  appId: 'PASTE_APP_ID',
+  messagingSenderId: '657134289401',
+  appId: '1:657134289401:web:84c8ba1d8586a504d17d28',
 };
 
 export const isConfigured = !firebaseConfig.apiKey.startsWith('PASTE');
