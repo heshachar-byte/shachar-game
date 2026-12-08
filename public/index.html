@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ארץ עיר – Shachar Game</title>
+  <meta name="description" content="משחק ארץ עיר נגד השעון, עם לוח מובילים משותף">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- מסך פתיחה -->
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <div class="card">
+        <div class="logo" aria-hidden="true">🌍</div>
+        <h1 id="home-title">ארץ עיר</h1>
+        <p class="subtitle">כמה מילים תספיקו לפני שהזמן נגמר?</p>
+
+        <div class="rules">
+          <h2>איך משחקים?</h2>
+          <ul>
+            <li>המשחק מגריל <b>אות</b>, ויש לך <b>90 שניות</b>.</li>
+            <li>כותבים מילה שמתחילה באות בכל אחת מ-7 הקטגוריות.</li>
+            <li>✅ מילה שהמשחק מכיר – <b>10 נקודות</b></li>
+            <li>🟡 מילה באות הנכונה שהמשחק לא מכיר – <b>3 נקודות</b></li>
+            <li>⚡ בונוס: כל שנייה שנשארה = נקודה (עם 4 תשובות ✅ ומעלה)</li>
+          </ul>
+        </div>
+
+        <form id="start-form" class="start-form" novalidate>
+          <label for="nickname">כינוי למשחק</label>
+          <input id="nickname" name="nickname" type="text" maxlength="15" autocomplete="off"
+                 placeholder="למשל: אלופת_הארצות" required>
+          <p class="hint">2–15 תווים. לא שם מלא ולא פרטים אישיים 🙂</p>
+          <p id="nickname-error" class="error" role="alert"></p>
+          <button type="submit" class="btn btn-primary">התחל משחק ▶</button>
+        </form>
+        <button type="button" class="btn btn-secondary" data-go="leaderboard">🏆 לוח מובילים</button>
+        <p id="conn-status" class="conn-status"></p>
+      </div>
+    </section>
+
+    <!-- מסך משחק -->
+    <section id="screen-game" class="screen" aria-label="משחק">
+      <div class="card">
+        <div class="game-top">
+          <div class="letter-box">
+            <span class="letter-label">האות</span>
+            <span id="letter" class="letter">א</span>
+          </div>
+          <div class="timer-box" aria-live="polite">
+            <svg class="timer-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+              <circle id="ring" class="ring-fg" cx="50" cy="50" r="44"></circle>
+            </svg>
+            <span id="timer" class="timer">90</span>
+          </div>
+        </div>
+
+        <form id="answers-form" class="answers" autocomplete="off"></form>
+
+        <button type="button" id="finish-btn" class="btn btn-primary">סיימתי ✔</button>
+      </div>
+    </section>
+
+    <!-- מסך תוצאה -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title">
+      <div class="card">
+        <h2 id="result-title" class="result-title">סיימת! 🎉</h2>
+        <div class="score-big"><span id="score">0</span><small>נקודות</small></div>
+        <p id="score-detail" class="score-detail"></p>
+        <ul id="breakdown" class="breakdown"></ul>
+        <p id="save-status" class="save-status"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="again-btn">שחק שוב 🔄</button>
+          <button type="button" class="btn btn-secondary" data-go="leaderboard">🏆 לוח מובילים</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- לוח מובילים -->
+    <section id="screen-leaderboard" class="screen" aria-labelledby="lb-title">
+      <div class="card">
+        <h2 id="lb-title">🏆 לוח המובילים</h2>
+        <p class="subtitle">10 התוצאות הגבוהות ביותר</p>
+        <div id="leaderboard" class="leaderboard"></div>
+        <button type="button" class="btn btn-secondary" data-go="home">→ חזרה למסך הראשי</button>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
